@@ -37,8 +37,8 @@ def guided_filter(guide, source, *, radius, epsilon):
     return mean_window(slope) * guide + mean_window(intercept)
 
 
-def scharr_guided_ablation(image, *, radius=MASK_RADIUS, epsilon=MASK_EPSILON):
-    """Return the classic v2 result with only the gradient and mask filter replaced."""
+def scharr_guided_mask(image, *, radius=MASK_RADIUS, epsilon=MASK_EPSILON):
+    """Return the Scharr magnitude and the normalized guided gradient mask."""
     original = np.asarray(image, dtype=np.float64)
     gradient_x = cv2.Scharr(original, cv2.CV_64F, 1, 0)
     gradient_y = cv2.Scharr(original, cv2.CV_64F, 0, 1)
@@ -46,8 +46,13 @@ def scharr_guided_ablation(image, *, radius=MASK_RADIUS, epsilon=MASK_EPSILON):
     smoothed = np.maximum(
         guided_filter(original, gradient, radius=radius, epsilon=epsilon), 0.0
     )
-    mask = smoothed / (smoothed.max() + EPSILON)
+    return gradient, smoothed / (smoothed.max() + EPSILON)
 
+
+def scharr_guided_ablation(image, *, radius=MASK_RADIUS, epsilon=MASK_EPSILON):
+    """Return the classic v2 result with only the gradient and mask filter replaced."""
+    original = np.asarray(image, dtype=np.float64)
+    gradient, mask = scharr_guided_mask(original, radius=radius, epsilon=epsilon)
     laplacian = laplacian_response(original)
     sharpened = np.clip(original + laplacian, 0.0, 1.0)
     added = np.clip(original + sharpened * mask, 0.0, 1.0)
@@ -65,6 +70,15 @@ def smoothstep(values, low, high):
     return position**2 * (3.0 - 2.0 * position)
 
 
+def normalized_sigmoid_gate(mask):
+    """Map a normalized gradient through a sigmoid anchored at zero and one."""
+    slope = 15.0
+    threshold = 0.12
+    gate_at_zero = expit(-slope * threshold)
+    gate_at_one = expit(slope * (1.0 - threshold))
+    return (expit(slope * (mask - threshold)) - gate_at_zero) / (gate_at_one - gate_at_zero)
+
+
 def improved_mask_steps(
     image,
     *,
@@ -80,12 +94,7 @@ def improved_mask_steps(
     laplacian = stages["laplacian"]
     detail = np.sign(laplacian) * np.maximum(np.abs(laplacian) - detail_threshold, 0.0)
 
-    mask = stages["guided_mask"]
-    slope = 15.0
-    threshold = 0.12
-    gate_at_zero = expit(-slope * threshold)
-    gate_at_one = expit(slope * (1.0 - threshold))
-    gate = (expit(slope * (mask - threshold)) - gate_at_zero) / (gate_at_one - gate_at_zero)
+    gate = normalized_sigmoid_gate(stages["guided_mask"])
     injection = alpha * gate * detail
     pre_gamma = np.clip(original + injection, 0.0, 1.0)
 
