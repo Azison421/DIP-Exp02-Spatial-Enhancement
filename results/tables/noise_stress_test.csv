@@ -1,0 +1,43 @@
+﻿noise,method_id,method,comparison,psnr_db,ssim
+low,original,原图 A,f(noisy) vs f(reference),31.19066343,0.80581969
+low,he,仅直方图均衡,f(noisy) vs f(reference),17.30912267,0.42182567
+low,gamma,仅 Gamma,f(noisy) vs f(reference),24.43098372,0.46963948
+low,laplacian,仅拉普拉斯,f(noisy) vs f(reference),14.78409938,0.16436852
+low,classic,经典第 2 版,f(noisy) vs f(reference),21.38944324,0.39622303
+low,classic_v3,经典第 3/4 版,f(noisy) vs f(reference),18.30667080,0.28573587
+low,guided_only,仅 Scharr + 引导滤波,f(noisy) vs f(reference),21.00631224,0.38303062
+low,improved,优化掩模完整版,f(noisy) vs f(reference),19.84087001,0.58015841
+low,multiscale_only,仅多尺度后端,f(noisy) vs f(reference),24.83372731,0.77389026
+low,multiscale,Anscombe + NLM 多尺度,f(noisy) vs f(reference),29.64603534,0.89644432
+low,retinex,Retinex + 多尺度顶帽,f(noisy) vs f(reference),24.78401714,0.77332136
+low,ai,Noise2Fast 混合增强,f(noisy) vs f(reference),32.07529105,0.93835265
+low,multiscale,Anscombe + NLM 多尺度,denoise(noisy) vs reference,35.18706211,0.93309330
+low,ai,Noise2Fast 混合增强,denoise(noisy) vs reference,37.38563105,0.94695285
+medium,original,原图 A,f(noisy) vs f(reference),27.06676833,0.59125925
+medium,he,仅直方图均衡,f(noisy) vs f(reference),14.88647272,0.29437599
+medium,gamma,仅 Gamma,f(noisy) vs f(reference),20.74142075,0.32472193
+medium,laplacian,仅拉普拉斯,f(noisy) vs f(reference),12.01699184,0.07425620
+medium,classic,经典第 2 版,f(noisy) vs f(reference),17.74973758,0.25503352
+medium,classic_v3,经典第 3/4 版,f(noisy) vs f(reference),15.00826312,0.16221575
+medium,guided_only,仅 Scharr + 引导滤波,f(noisy) vs f(reference),17.51871734,0.24632067
+medium,improved,优化掩模完整版,f(noisy) vs f(reference),16.16394671,0.31444971
+medium,multiscale_only,仅多尺度后端,f(noisy) vs f(reference),20.73813108,0.55282668
+medium,multiscale,Anscombe + NLM 多尺度,f(noisy) vs f(reference),25.89228127,0.81418133
+medium,retinex,Retinex + 多尺度顶帽,f(noisy) vs f(reference),20.79295676,0.55466615
+medium,ai,Noise2Fast 混合增强,f(noisy) vs f(reference),29.68987655,0.90994646
+medium,multiscale,Anscombe + NLM 多尺度,denoise(noisy) vs reference,32.37959138,0.88839257
+medium,ai,Noise2Fast 混合增强,denoise(noisy) vs reference,35.21396344,0.93467912
+high,original,原图 A,f(noisy) vs f(reference),22.72535130,0.31889072
+high,he,仅直方图均衡,f(noisy) vs f(reference),12.06001087,0.16807244
+high,gamma,仅 Gamma,f(noisy) vs f(reference),17.18510212,0.19319147
+high,laplacian,仅拉普拉斯,f(noisy) vs f(reference),9.58574156,0.03552092
+high,classic,经典第 2 版,f(noisy) vs f(reference),14.34393413,0.14760621
+high,classic_v3,经典第 3/4 版,f(noisy) vs f(reference),12.45800654,0.08975202
+high,guided_only,仅 Scharr + 引导滤波,f(noisy) vs f(reference),14.80644140,0.15436545
+high,improved,优化掩模完整版,f(noisy) vs f(reference),13.55533603,0.10734295
+high,multiscale_only,仅多尺度后端,f(noisy) vs f(reference),16.86875518,0.23330220
+high,multiscale,Anscombe + NLM 多尺度,f(noisy) vs f(reference),23.14703007,0.73221918
+high,retinex,Retinex + 多尺度顶帽,f(noisy) vs f(reference),16.94280283,0.21899937
+high,ai,Noise2Fast 混合增强,f(noisy) vs f(reference),27.10043470,0.78226637
+high,multiscale,Anscombe + NLM 多尺度,denoise(noisy) vs reference,29.05749416,0.80003453
+high,ai,Noise2Fast 混合增强,denoise(noisy) vs reference,32.52518735,0.76310864
