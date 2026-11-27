@@ -1,5 +1,6 @@
 """Extract the course scans and generate the synthetic noise test set."""
 
+import sys
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -8,10 +9,15 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
+# The installed Windows Python omits the script directory in isolated mode.
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-ROOT = Path(__file__).resolve().parent.parent
-PRESENTATION = ROOT / "DIP-Exp02-03 空域增强技术-医学图像增强-上机.pptx"
-DATA_DIR = ROOT / "data"
+from image_io import PROJECT_ROOT, load_gray_float, save_16bit_png
+
+
+PRESENTATION = PROJECT_ROOT / "DIP-Exp02-03 空域增强技术-医学图像增强-上机.pptx"
+DATA_DIR = PROJECT_ROOT / "data"
 ORIGINAL_SCAN = DATA_DIR / "bone_scan_A.png"
 SYNTHETIC_DIR = DATA_DIR / "synthetic_noisy"
 WHITE_LINE_LEVEL = 240
@@ -69,17 +75,10 @@ def extract_data():
             )
 
 
-def save_16bit_png(path, image):
-    """Encode a normalized float image as a 16-bit grayscale PNG."""
-    pixels = np.rint(np.clip(image, 0.0, 1.0) * 65535).astype(np.uint16)
-    Image.fromarray(pixels).save(path)
-
-
 def generate_synthetic_noisy():
     """Generate three Poisson-plus-Gaussian inputs and their shared reference."""
     SYNTHETIC_DIR.mkdir(exist_ok=True)
-    with Image.open(ORIGINAL_SCAN) as source:
-        original = np.asarray(source, dtype=np.float64) / 255.0
+    original = load_gray_float(ORIGINAL_SCAN)
     reference = gaussian_filter(original, sigma=0.65, mode="reflect")
     save_16bit_png(SYNTHETIC_DIR / "reference.png", reference)
 
